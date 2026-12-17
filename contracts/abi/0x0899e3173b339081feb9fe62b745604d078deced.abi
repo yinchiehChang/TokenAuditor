@@ -1,0 +1,141 @@
+[
+  {
+    "inputs": [],
+    "name": "ContentLengthMismatch",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "EmptyItem",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidDataRemainder",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidHeader",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "UnexpectedList",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "UnexpectedString",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "rollup",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "minAgeBlocks",
+        "type": "uint256"
+      }
+    ],
+    "name": "latestIndex",
+    "outputs": [
+      {
+        "internalType": "uint64",
+        "name": "index",
+        "type": "uint64"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "rollup",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "minAgeBlocks",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes",
+        "name": "proof",
+        "type": "bytes"
+      },
+      {
+        "internalType": "uint64",
+        "name": "nodeNum1",
+        "type": "uint64"
+      }
+    ],
+    "name": "verifyRollup",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "stateRoot",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "uint64",
+        "name": "latest",
+        "type": "uint64"
+      },
+      {
+        "internalType": "uint64",
+        "name": "got",
+        "type": "uint64"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint64",
+            "name": "nodeNum",
+            "type": "uint64"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "sendRoot",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "bytes",
+            "name": "rlpEncodedBlock",
+            "type": "bytes"
+          }
+        ],
+        "internalType": "struct NitroVerifierLib.RollupProof",
+        "name": "proof",
+        "type": "tuple"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "confirmData",
+        "type": "bytes32"
+      }
+    ],
+    "name": "verifyStateRoot",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "stateRoot",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "pure",
+    "type": "function"
+  }
+]

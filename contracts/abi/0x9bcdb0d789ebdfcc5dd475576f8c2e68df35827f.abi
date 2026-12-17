@@ -1,0 +1,91 @@
+[
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "elementKey",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "uint256",
+        "name": "siblingsLen",
+        "type": "uint256"
+      }
+    ],
+    "name": "calculateBits",
+    "outputs": [
+      {
+        "internalType": "uint8[]",
+        "name": "",
+        "type": "uint8[]"
+      }
+    ],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "root",
+        "type": "bytes32"
+      },
+      {
+        "components": [
+          {
+            "internalType": "bytes32",
+            "name": "keyHash",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "valueHash",
+            "type": "bytes32"
+          }
+        ],
+        "internalType": "struct JellyfishMerkleTreeVerifier.Leaf",
+        "name": "leaf",
+        "type": "tuple"
+      },
+      {
+        "components": [
+          {
+            "components": [
+              {
+                "internalType": "bytes32",
+                "name": "keyHash",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "valueHash",
+                "type": "bytes32"
+              }
+            ],
+            "internalType": "struct JellyfishMerkleTreeVerifier.Leaf",
+            "name": "leaf",
+            "type": "tuple"
+          },
+          {
+            "internalType": "bytes32[]",
+            "name": "siblings",
+            "type": "bytes32[]"
+          }
+        ],
+        "internalType": "struct JellyfishMerkleTreeVerifier.Proof",
+        "name": "proof",
+        "type": "tuple"
+      }
+    ],
+    "name": "verifyProof",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "pure",
+    "type": "function"
+  }
+]

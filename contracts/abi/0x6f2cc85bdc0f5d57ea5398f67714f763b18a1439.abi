@@ -1,0 +1,1223 @@
+[
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "_vault",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "_owner",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_maxTotalAssetsDecreaseRatio",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_maxTotalAssetsIncreaseRatio",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_maxTotalSupplyIncreaseRatio",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_expectedPerformanceFee",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+  },
+  {
+    "inputs": [],
+    "name": "AlwaysComputeTotalAssetsIsEnabled",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "CallerNotVault",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "MathOverflowedMulDiv",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "NotSupported",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "OnlyOwner",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "OnlyVault",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "totalAssetsBefore",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "totalAssetsAfter",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "maxTotalAssetsDecreaseRatio",
+        "type": "uint256"
+      }
+    ],
+    "name": "TotalAssetsDecreasedTooMuch",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "totalAssetsBefore",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "totalAssetsAfter",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "maxTotalAssetsIncreaseRatio",
+        "type": "uint256"
+      }
+    ],
+    "name": "TotalAssetsIncreasedTooMuch",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "TotalSupplyDecreased",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "TotalSupplyIncreasedForLoss",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "totalSupplyBefore",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "totalSupplyAfter",
+        "type": "uint256"
+      }
+    ],
+    "name": "TotalSupplyIncreasedTooMuch",
+    "type": "error"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "oldFee",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "newFee",
+        "type": "uint256"
+      }
+    ],
+    "name": "ExpectedPerformanceFeeSet",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "oldRatio",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "newRatio",
+        "type": "uint256"
+      }
+    ],
+    "name": "MaxTotalAssetsDecreaseRatioSet",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "oldRatio",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "newRatio",
+        "type": "uint256"
+      }
+    ],
+    "name": "MaxTotalAssetsIncreaseRatioSet",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "oldRatio",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "newRatio",
+        "type": "uint256"
+      }
+    ],
+    "name": "MaxTotalSupplyIncreaseRatioSet",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "bool",
+            "name": "beforeDeposit",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "afterDeposit",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "beforeMint",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "afterMint",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "beforeRedeem",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "afterRedeem",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "beforeWithdraw",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "afterWithdraw",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "beforeProcessAccounting",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "afterProcessAccounting",
+            "type": "bool"
+          }
+        ],
+        "indexed": false,
+        "internalType": "struct IHooks.Config",
+        "name": "oldConfig",
+        "type": "tuple"
+      },
+      {
+        "components": [
+          {
+            "internalType": "bool",
+            "name": "beforeDeposit",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "afterDeposit",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "beforeMint",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "afterMint",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "beforeRedeem",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "afterRedeem",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "beforeWithdraw",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "afterWithdraw",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "beforeProcessAccounting",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "afterProcessAccounting",
+            "type": "bool"
+          }
+        ],
+        "indexed": false,
+        "internalType": "struct IHooks.Config",
+        "name": "newConfig",
+        "type": "tuple"
+      }
+    ],
+    "name": "SetConfig",
+    "type": "event"
+  },
+  {
+    "inputs": [],
+    "name": "FEE_DENOMINATOR",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "RATIO_DENOMINATOR",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "VAULT",
+    "outputs": [
+      {
+        "internalType": "contract IVault",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "VERSION",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "address",
+            "name": "asset",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "assets",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "caller",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "receiver",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "shares",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "baseAssets",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct IHooks.DepositParams",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "name": "afterDeposit",
+    "outputs": [],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "address",
+            "name": "asset",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "shares",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "caller",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "receiver",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "assets",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "baseAssets",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct IHooks.MintParams",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "name": "afterMint",
+    "outputs": [],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "totalAssetsBeforeAccounting",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "totalAssetsAfterAccounting",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "totalSupplyBeforeAccounting",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "totalSupplyAfterAccounting",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "totalBaseAssetsBeforeAccounting",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "totalBaseAssetsAfterAccounting",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct IHooks.AfterProcessAccountingParams",
+        "name": "params",
+        "type": "tuple"
+      }
+    ],
+    "name": "afterProcessAccounting",
+    "outputs": [],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "address",
+            "name": "asset",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "shares",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "caller",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "receiver",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "owner",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "assets",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct IHooks.RedeemParams",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "name": "afterRedeem",
+    "outputs": [],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "address",
+            "name": "asset",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "assets",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "caller",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "receiver",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "owner",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "shares",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct IHooks.WithdrawParams",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "name": "afterWithdraw",
+    "outputs": [],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "address",
+            "name": "asset",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "assets",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "caller",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "receiver",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "shares",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "baseAssets",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct IHooks.DepositParams",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "name": "beforeDeposit",
+    "outputs": [],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "address",
+            "name": "asset",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "shares",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "caller",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "receiver",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "assets",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "baseAssets",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct IHooks.MintParams",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "name": "beforeMint",
+    "outputs": [],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "totalAssetsBeforeAccounting",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "totalSupplyBeforeAccounting",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "totalBaseAssetsBeforeAccounting",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct IHooks.BeforeProcessAccountingParams",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "name": "beforeProcessAccounting",
+    "outputs": [],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "address",
+            "name": "asset",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "shares",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "caller",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "receiver",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "owner",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "assets",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct IHooks.RedeemParams",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "name": "beforeRedeem",
+    "outputs": [],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "address",
+            "name": "asset",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "assets",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "caller",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "receiver",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "owner",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "shares",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct IHooks.WithdrawParams",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "name": "beforeWithdraw",
+    "outputs": [],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "totalAssetsBeforeAccounting",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "totalAssetsAfterAccounting",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "totalSupplyBeforeAccounting",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "totalSupplyAfterAccounting",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "totalBaseAssetsBeforeAccounting",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "totalBaseAssetsAfterAccounting",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct IHooks.AfterProcessAccountingParams",
+        "name": "params",
+        "type": "tuple"
+      }
+    ],
+    "name": "checkTotalAssetsChange",
+    "outputs": [],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "totalAssetsBeforeAccounting",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "totalAssetsAfterAccounting",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "totalSupplyBeforeAccounting",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "totalSupplyAfterAccounting",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "totalBaseAssetsBeforeAccounting",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "totalBaseAssetsAfterAccounting",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct IHooks.AfterProcessAccountingParams",
+        "name": "params",
+        "type": "tuple"
+      }
+    ],
+    "name": "checkTotalSupplyChange",
+    "outputs": [],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "totalSupplyBeforeAccounting",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "totalSupplyAfterAccounting",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "totalBaseAssetsBeforeAccounting",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "totalBaseAssetsAfterAccounting",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "name": "checkTotalSupplyIncreaseGivenPerformanceFee",
+    "outputs": [],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "totalSupplyBeforeAccounting",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "totalSupplyAfterAccounting",
+        "type": "uint256"
+      }
+    ],
+    "name": "checkTotalSupplyIncreaseRatio",
+    "outputs": [],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "expectedPerformanceFee",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "getConfig",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "bool",
+            "name": "beforeDeposit",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "afterDeposit",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "beforeMint",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "afterMint",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "beforeRedeem",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "afterRedeem",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "beforeWithdraw",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "afterWithdraw",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "beforeProcessAccounting",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "afterProcessAccounting",
+            "type": "bool"
+          }
+        ],
+        "internalType": "struct IHooks.Config",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "maxTotalAssetsDecreaseRatio",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "maxTotalAssetsIncreaseRatio",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "maxTotalSupplyIncreaseRatio",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "name",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "owner",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "bool",
+            "name": "beforeDeposit",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "afterDeposit",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "beforeMint",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "afterMint",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "beforeRedeem",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "afterRedeem",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "beforeWithdraw",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "afterWithdraw",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "beforeProcessAccounting",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "afterProcessAccounting",
+            "type": "bool"
+          }
+        ],
+        "internalType": "struct IHooks.Config",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "name": "setConfig",
+    "outputs": [],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "_expectedPerformanceFee",
+        "type": "uint256"
+      }
+    ],
+    "name": "setExpectedPerformanceFee",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "_maxTotalAssetsDecreaseRatio",
+        "type": "uint256"
+      }
+    ],
+    "name": "setMaxTotalAssetsDecreaseRatio",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "_maxTotalAssetsIncreaseRatio",
+        "type": "uint256"
+      }
+    ],
+    "name": "setMaxTotalAssetsIncreaseRatio",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "_maxTotalSupplyIncreaseRatio",
+        "type": "uint256"
+      }
+    ],
+    "name": "setMaxTotalSupplyIncreaseRatio",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  }
+]

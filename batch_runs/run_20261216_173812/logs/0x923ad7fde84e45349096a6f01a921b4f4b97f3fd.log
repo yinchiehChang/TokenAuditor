@@ -1,0 +1,34 @@
+D:\Projects\PycharmProjects\TokenAuditor\.venv\lib\site-packages\requests\__init__.py:102: RequestsDependencyWarning: urllib3 (1.26.9) or chardet (5.2.0)/charset_normalizer (2.0.12) doesn't match a supported version!
+  warnings.warn("urllib3 ({}) or chardet ({})/charset_normalizer ({}) doesn't match a supported "
+executor:fuzzing need to fuzz 1 contracts
+Number: 1, Contract: 0x923ad7fde84e45349096a6f01a921b4f4b97f3fd
+Traceback (most recent call last):
+  File "D:\Projects\PycharmProjects\TokenAuditor\main.py", line 41, in <module>
+    ans = executor.fuzzing(EXEC_TIME_LIMIT, TEST_EPOCHS, GENERATE_TX_PER_EPOCH, MODE)
+  File "D:\Projects\PycharmProjects\TokenAuditor\fuzzer\executor.py", line 37, in fuzzing
+    fuzz_context = scheduler.configure(w3, contract_name, mutation_batch)
+  File "D:\Projects\PycharmProjects\TokenAuditor\fuzzer\scheduler.py", line 115, in configure
+    constructor_str = preprocess.get_constructor_replace_address(contract_name)
+  File "D:\Projects\PycharmProjects\TokenAuditor\fuzzer\preprocess.py", line 35, in get_constructor_replace_address
+    con_tuple = decode_abi(constructor_list, bytes.fromhex(constructor_str))
+  File "D:\Projects\PycharmProjects\TokenAuditor\.venv\lib\site-packages\eth_abi\codec.py", line 173, in decode_abi
+    decoders = [
+  File "D:\Projects\PycharmProjects\TokenAuditor\.venv\lib\site-packages\eth_abi\codec.py", line 174, in <listcomp>
+    self._registry.get_decoder(type_str)
+  File "D:\Projects\PycharmProjects\TokenAuditor\.venv\lib\site-packages\eth_abi\registry.py", line 469, in get_decoder
+    return self._get_registration(self._decoders, type_str)
+  File "D:\Projects\PycharmProjects\TokenAuditor\.venv\lib\site-packages\eth_abi\registry.py", line 357, in _get_registration
+    return coder.from_type_str(type_str, self)
+  File "D:\Projects\PycharmProjects\TokenAuditor\.venv\lib\site-packages\eth_abi\base.py", line 73, in new_from_type_str
+    return old_from_type_str(cls, abi_type, registry)
+  File "D:\Projects\PycharmProjects\TokenAuditor\.venv\lib\site-packages\eth_abi\decoding.py", line 232, in from_type_str
+    item_decoder = registry.get_decoder(abi_type.item_type.to_type_str())
+  File "D:\Projects\PycharmProjects\TokenAuditor\.venv\lib\site-packages\eth_abi\registry.py", line 469, in get_decoder
+    return self._get_registration(self._decoders, type_str)
+  File "D:\Projects\PycharmProjects\TokenAuditor\.venv\lib\site-packages\eth_abi\registry.py", line 354, in _get_registration
+    coder = super()._get_registration(mapping, type_str)
+  File "D:\Projects\PycharmProjects\TokenAuditor\.venv\lib\site-packages\eth_abi\registry.py", line 336, in _get_registration
+    value = mapping.find(type_str)
+  File "D:\Projects\PycharmProjects\TokenAuditor\.venv\lib\site-packages\eth_abi\registry.py", line 89, in find
+    raise NoEntriesFound("No matching entries for '{}' in {}".format(
+eth_abi.exceptions.NoEntriesFound: No matching entries for 'tuple' in decoder registry

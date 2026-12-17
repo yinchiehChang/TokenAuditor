@@ -1,0 +1,77 @@
+[
+  {
+    "inputs": [],
+    "name": "BridgeStateMismatch",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "caliberChainId",
+        "type": "uint256"
+      }
+    ],
+    "name": "CaliberAccountingStale",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "FutureSnapshot",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidChainId",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidSpokeCaliberMailbox",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "MaxAuthorizedPriceChangeExceeded",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "PendingBridgeTransfer",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "StaleSnapshot",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "aum",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "supply",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "shareTokenDecimalsOffset",
+        "type": "uint256"
+      }
+    ],
+    "name": "getSharePrice",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "pure",
+    "type": "function"
+  }
+]

@@ -1,0 +1,16 @@
+D:\Projects\PycharmProjects\TokenAuditor\.venv\lib\site-packages\requests\__init__.py:102: RequestsDependencyWarning: urllib3 (1.26.9) or chardet (5.2.0)/charset_normalizer (2.0.12) doesn't match a supported version!
+  warnings.warn("urllib3 ({}) or chardet ({})/charset_normalizer ({}) doesn't match a supported "
+executor:fuzzing need to fuzz 1 contracts
+Number: 1, Contract: 0x7558ea4428f96c321c3e9088a111dc3cabe7f4b9
+Traceback (most recent call last):
+  File "D:\Projects\PycharmProjects\TokenAuditor\main.py", line 41, in <module>
+    ans = executor.fuzzing(EXEC_TIME_LIMIT, TEST_EPOCHS, GENERATE_TX_PER_EPOCH, MODE)
+  File "D:\Projects\PycharmProjects\TokenAuditor\fuzzer\executor.py", line 36, in fuzzing
+    gp, w3 = preprocess.network_prepare()
+  File "D:\Projects\PycharmProjects\TokenAuditor\fuzzer\preprocess.py", line 9, in network_prepare
+    ganache = utils.network_setting()
+  File "D:\Projects\PycharmProjects\TokenAuditor\helper\utils.py", line 187, in network_setting
+    _check_rpc_port_free()
+  File "D:\Projects\PycharmProjects\TokenAuditor\helper\utils.py", line 87, in _check_rpc_port_free
+    raise RuntimeError(
+RuntimeError: Port 8545 is already occupied. Stop the existing Ganache/Anvil process before starting TokenAuditor.

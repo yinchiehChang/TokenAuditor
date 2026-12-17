@@ -1,0 +1,95 @@
+[
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "address",
+            "name": "tokenAdmin",
+            "type": "address"
+          },
+          {
+            "internalType": "string",
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "symbol",
+            "type": "string"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "salt",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "string",
+            "name": "image",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "metadata",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "context",
+            "type": "string"
+          },
+          {
+            "internalType": "uint256",
+            "name": "originatingChainId",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct IClanker.TokenConfig",
+        "name": "tokenConfig",
+        "type": "tuple"
+      },
+      {
+        "internalType": "uint256",
+        "name": "supply",
+        "type": "uint256"
+      },
+      {
+        "components": [
+          {
+            "internalType": "address",
+            "name": "rewardAsset",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "feeLocker",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "poolManager",
+            "type": "address"
+          },
+          {
+            "internalType": "address[]",
+            "name": "excluded",
+            "type": "address[]"
+          }
+        ],
+        "internalType": "struct ICc0DividendToken.DividendConfig",
+        "name": "dividends",
+        "type": "tuple"
+      }
+    ],
+    "name": "initCodeHash",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "pure",
+    "type": "function"
+  }
+]

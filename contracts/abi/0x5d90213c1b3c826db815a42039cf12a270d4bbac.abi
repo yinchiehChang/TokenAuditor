@@ -1,0 +1,168 @@
+[
+  {
+    "inputs": [],
+    "name": "DuplicateSigner",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidExecutionDelay",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidPauseThreshold",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidSignerSet",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidThreshold",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidVerifier",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "ZeroPubKey",
+    "type": "error"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "wallet",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "verifier",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "salt",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint8",
+        "name": "threshold",
+        "type": "uint8"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint8",
+        "name": "pauseThreshold",
+        "type": "uint8"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint64",
+        "name": "executionDelay",
+        "type": "uint64"
+      }
+    ],
+    "name": "WalletDeployed",
+    "type": "event"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "contract ISLHDSAVerifier",
+        "name": "verifier",
+        "type": "address"
+      },
+      {
+        "internalType": "bytes32[]",
+        "name": "initialSigners",
+        "type": "bytes32[]"
+      },
+      {
+        "internalType": "uint8",
+        "name": "threshold",
+        "type": "uint8"
+      },
+      {
+        "internalType": "uint8",
+        "name": "pauseThreshold",
+        "type": "uint8"
+      },
+      {
+        "internalType": "uint64",
+        "name": "executionDelay",
+        "type": "uint64"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "userSalt",
+        "type": "bytes32"
+      }
+    ],
+    "name": "deployWallet",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "wallet",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "contract ISLHDSAVerifier",
+        "name": "verifier",
+        "type": "address"
+      },
+      {
+        "internalType": "bytes32[]",
+        "name": "initialSigners",
+        "type": "bytes32[]"
+      },
+      {
+        "internalType": "uint8",
+        "name": "threshold",
+        "type": "uint8"
+      },
+      {
+        "internalType": "uint8",
+        "name": "pauseThreshold",
+        "type": "uint8"
+      },
+      {
+        "internalType": "uint64",
+        "name": "executionDelay",
+        "type": "uint64"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "userSalt",
+        "type": "bytes32"
+      }
+    ],
+    "name": "predictAddress",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "predicted",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  }
+]

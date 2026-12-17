@@ -1,0 +1,238 @@
+[
+  {
+    "inputs": [],
+    "name": "AlreadyApproved",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "CannotApproveRejectedRelease",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "CannotExecuteRejectedRelease",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "EmptyRelease",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidReleaseHash",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "ManagementRequestPending",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "ReleaseAlreadyExecuted",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "ReleaseAlreadyExists",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "ReleaseAlreadyRejected",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "ReleaseDoesNotExist",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "ReleaseNotReady",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint80",
+        "name": "expectedNonce",
+        "type": "uint80"
+      },
+      {
+        "internalType": "uint80",
+        "name": "actualNonce",
+        "type": "uint80"
+      }
+    ],
+    "name": "ReleaseOutOfOrder",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "ReleasePending",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "TimelockNotPassed",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "UnauthorizedSigner",
+    "type": "error"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "releaseId",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "approver",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "timestamp",
+        "type": "uint256"
+      }
+    ],
+    "name": "ReleaseApproved",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "releaseId",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "rejector",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "timestamp",
+        "type": "uint256"
+      }
+    ],
+    "name": "ReleaseRejected",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "releaseId",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "operator",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "releaseHash",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "beaconCount",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "proxyCount",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "diamondCount",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "evaluatorCount",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "timestamp",
+        "type": "uint256"
+      }
+    ],
+    "name": "ReleaseSubmitted",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "releaseId",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "timestamp",
+        "type": "uint256"
+      }
+    ],
+    "name": "ReleaseTimelockStarted",
+    "type": "event"
+  },
+  {
+    "inputs": [],
+    "name": "ARKIS_SECURITY_OFFICER_ROLE",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "UPGRADE_APPROVAL_OFFICER_ROLE",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  }
+]

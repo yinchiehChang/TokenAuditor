@@ -1,0 +1,747 @@
+[
+  {
+    "inputs": [
+      {
+        "internalType": "uint160",
+        "name": "sqrtRatioX96",
+        "type": "uint160"
+      },
+      {
+        "internalType": "uint160",
+        "name": "sqrtRatioAX96",
+        "type": "uint160"
+      },
+      {
+        "internalType": "uint160",
+        "name": "sqrtRatioBX96",
+        "type": "uint160"
+      },
+      {
+        "internalType": "int128",
+        "name": "liquidity",
+        "type": "int128"
+      }
+    ],
+    "name": "getAmountsForDelta",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "amount0",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "amount1",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint160",
+            "name": "sqrtPriceX96",
+            "type": "uint160"
+          },
+          {
+            "internalType": "contract IPoolManager",
+            "name": "poolManager",
+            "type": "IPoolManager"
+          },
+          {
+            "components": [
+              {
+                "internalType": "Currency",
+                "name": "currency0",
+                "type": "address"
+              },
+              {
+                "internalType": "Currency",
+                "name": "currency1",
+                "type": "address"
+              },
+              {
+                "internalType": "uint24",
+                "name": "fee",
+                "type": "uint24"
+              },
+              {
+                "internalType": "int24",
+                "name": "tickSpacing",
+                "type": "int24"
+              },
+              {
+                "internalType": "contract IHooks",
+                "name": "hooks",
+                "type": "IHooks"
+              }
+            ],
+            "internalType": "struct PoolKey",
+            "name": "poolKey",
+            "type": "tuple"
+          },
+          {
+            "internalType": "address",
+            "name": "self",
+            "type": "address"
+          },
+          {
+            "internalType": "int24",
+            "name": "lowerTick",
+            "type": "int24"
+          },
+          {
+            "internalType": "int24",
+            "name": "upperTick",
+            "type": "int24"
+          }
+        ],
+        "internalType": "struct PositionUnderlying",
+        "name": "positionUnderlying_",
+        "type": "tuple"
+      }
+    ],
+    "name": "getUnderlyingBalances",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "amount0Current",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "amount1Current",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "fee0",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "fee1",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint160",
+            "name": "sqrtPriceX96",
+            "type": "uint160"
+          },
+          {
+            "internalType": "contract IPoolManager",
+            "name": "poolManager",
+            "type": "IPoolManager"
+          },
+          {
+            "components": [
+              {
+                "internalType": "Currency",
+                "name": "currency0",
+                "type": "address"
+              },
+              {
+                "internalType": "Currency",
+                "name": "currency1",
+                "type": "address"
+              },
+              {
+                "internalType": "uint24",
+                "name": "fee",
+                "type": "uint24"
+              },
+              {
+                "internalType": "int24",
+                "name": "tickSpacing",
+                "type": "int24"
+              },
+              {
+                "internalType": "contract IHooks",
+                "name": "hooks",
+                "type": "IHooks"
+              }
+            ],
+            "internalType": "struct PoolKey",
+            "name": "poolKey",
+            "type": "tuple"
+          },
+          {
+            "internalType": "address",
+            "name": "self",
+            "type": "address"
+          },
+          {
+            "internalType": "int24",
+            "name": "lowerTick",
+            "type": "int24"
+          },
+          {
+            "internalType": "int24",
+            "name": "upperTick",
+            "type": "int24"
+          }
+        ],
+        "internalType": "struct PositionUnderlying",
+        "name": "positionUnderlying_",
+        "type": "tuple"
+      },
+      {
+        "internalType": "uint256",
+        "name": "proportion_",
+        "type": "uint256"
+      }
+    ],
+    "name": "getUnderlyingBalancesMint",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "amount0Current",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "amount1Current",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "fee0",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "fee1",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "components": [
+              {
+                "internalType": "int24",
+                "name": "lowerTick",
+                "type": "int24"
+              },
+              {
+                "internalType": "int24",
+                "name": "upperTick",
+                "type": "int24"
+              },
+              {
+                "components": [
+                  {
+                    "internalType": "Currency",
+                    "name": "currency0",
+                    "type": "address"
+                  },
+                  {
+                    "internalType": "Currency",
+                    "name": "currency1",
+                    "type": "address"
+                  },
+                  {
+                    "internalType": "uint24",
+                    "name": "fee",
+                    "type": "uint24"
+                  },
+                  {
+                    "internalType": "int24",
+                    "name": "tickSpacing",
+                    "type": "int24"
+                  },
+                  {
+                    "internalType": "contract IHooks",
+                    "name": "hooks",
+                    "type": "IHooks"
+                  }
+                ],
+                "internalType": "struct PoolKey",
+                "name": "poolKey",
+                "type": "tuple"
+              }
+            ],
+            "internalType": "struct Range[]",
+            "name": "ranges",
+            "type": "tuple[]"
+          },
+          {
+            "internalType": "contract IPoolManager",
+            "name": "poolManager",
+            "type": "IPoolManager"
+          },
+          {
+            "internalType": "address",
+            "name": "self",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "leftOver0",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "leftOver1",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct UnderlyingPayload",
+        "name": "underlyingPayload_",
+        "type": "tuple"
+      },
+      {
+        "internalType": "uint160",
+        "name": "sqrtPriceX96_",
+        "type": "uint160"
+      }
+    ],
+    "name": "totalUnderlyingAtPriceWithFees",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "amount0",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "amount1",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "fee0",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "fee1",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "components": [
+              {
+                "internalType": "int24",
+                "name": "lowerTick",
+                "type": "int24"
+              },
+              {
+                "internalType": "int24",
+                "name": "upperTick",
+                "type": "int24"
+              },
+              {
+                "components": [
+                  {
+                    "internalType": "Currency",
+                    "name": "currency0",
+                    "type": "address"
+                  },
+                  {
+                    "internalType": "Currency",
+                    "name": "currency1",
+                    "type": "address"
+                  },
+                  {
+                    "internalType": "uint24",
+                    "name": "fee",
+                    "type": "uint24"
+                  },
+                  {
+                    "internalType": "int24",
+                    "name": "tickSpacing",
+                    "type": "int24"
+                  },
+                  {
+                    "internalType": "contract IHooks",
+                    "name": "hooks",
+                    "type": "IHooks"
+                  }
+                ],
+                "internalType": "struct PoolKey",
+                "name": "poolKey",
+                "type": "tuple"
+              }
+            ],
+            "internalType": "struct Range[]",
+            "name": "ranges",
+            "type": "tuple[]"
+          },
+          {
+            "internalType": "contract IPoolManager",
+            "name": "poolManager",
+            "type": "IPoolManager"
+          },
+          {
+            "internalType": "address",
+            "name": "self",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "leftOver0",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "leftOver1",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct UnderlyingPayload",
+        "name": "underlyingPayload_",
+        "type": "tuple"
+      },
+      {
+        "internalType": "uint256",
+        "name": "proportion_",
+        "type": "uint256"
+      }
+    ],
+    "name": "totalUnderlyingForMint",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "amount0",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "amount1",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "components": [
+              {
+                "internalType": "int24",
+                "name": "lowerTick",
+                "type": "int24"
+              },
+              {
+                "internalType": "int24",
+                "name": "upperTick",
+                "type": "int24"
+              },
+              {
+                "components": [
+                  {
+                    "internalType": "Currency",
+                    "name": "currency0",
+                    "type": "address"
+                  },
+                  {
+                    "internalType": "Currency",
+                    "name": "currency1",
+                    "type": "address"
+                  },
+                  {
+                    "internalType": "uint24",
+                    "name": "fee",
+                    "type": "uint24"
+                  },
+                  {
+                    "internalType": "int24",
+                    "name": "tickSpacing",
+                    "type": "int24"
+                  },
+                  {
+                    "internalType": "contract IHooks",
+                    "name": "hooks",
+                    "type": "IHooks"
+                  }
+                ],
+                "internalType": "struct PoolKey",
+                "name": "poolKey",
+                "type": "tuple"
+              }
+            ],
+            "internalType": "struct Range[]",
+            "name": "ranges",
+            "type": "tuple[]"
+          },
+          {
+            "internalType": "contract IPoolManager",
+            "name": "poolManager",
+            "type": "IPoolManager"
+          },
+          {
+            "internalType": "address",
+            "name": "self",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "leftOver0",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "leftOver1",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct UnderlyingPayload",
+        "name": "underlyingPayload_",
+        "type": "tuple"
+      }
+    ],
+    "name": "totalUnderlyingWithFees",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "amount0",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "amount1",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "fee0",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "fee1",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "address",
+            "name": "self",
+            "type": "address"
+          },
+          {
+            "components": [
+              {
+                "internalType": "int24",
+                "name": "lowerTick",
+                "type": "int24"
+              },
+              {
+                "internalType": "int24",
+                "name": "upperTick",
+                "type": "int24"
+              },
+              {
+                "components": [
+                  {
+                    "internalType": "Currency",
+                    "name": "currency0",
+                    "type": "address"
+                  },
+                  {
+                    "internalType": "Currency",
+                    "name": "currency1",
+                    "type": "address"
+                  },
+                  {
+                    "internalType": "uint24",
+                    "name": "fee",
+                    "type": "uint24"
+                  },
+                  {
+                    "internalType": "int24",
+                    "name": "tickSpacing",
+                    "type": "int24"
+                  },
+                  {
+                    "internalType": "contract IHooks",
+                    "name": "hooks",
+                    "type": "IHooks"
+                  }
+                ],
+                "internalType": "struct PoolKey",
+                "name": "poolKey",
+                "type": "tuple"
+              }
+            ],
+            "internalType": "struct Range",
+            "name": "range",
+            "type": "tuple"
+          },
+          {
+            "internalType": "contract IPoolManager",
+            "name": "poolManager",
+            "type": "IPoolManager"
+          }
+        ],
+        "internalType": "struct RangeData",
+        "name": "underlying_",
+        "type": "tuple"
+      },
+      {
+        "internalType": "uint160",
+        "name": "sqrtPriceX96_",
+        "type": "uint160"
+      }
+    ],
+    "name": "underlying",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "amount0",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "amount1",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "fee0",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "fee1",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "address",
+            "name": "self",
+            "type": "address"
+          },
+          {
+            "components": [
+              {
+                "internalType": "int24",
+                "name": "lowerTick",
+                "type": "int24"
+              },
+              {
+                "internalType": "int24",
+                "name": "upperTick",
+                "type": "int24"
+              },
+              {
+                "components": [
+                  {
+                    "internalType": "Currency",
+                    "name": "currency0",
+                    "type": "address"
+                  },
+                  {
+                    "internalType": "Currency",
+                    "name": "currency1",
+                    "type": "address"
+                  },
+                  {
+                    "internalType": "uint24",
+                    "name": "fee",
+                    "type": "uint24"
+                  },
+                  {
+                    "internalType": "int24",
+                    "name": "tickSpacing",
+                    "type": "int24"
+                  },
+                  {
+                    "internalType": "contract IHooks",
+                    "name": "hooks",
+                    "type": "IHooks"
+                  }
+                ],
+                "internalType": "struct PoolKey",
+                "name": "poolKey",
+                "type": "tuple"
+              }
+            ],
+            "internalType": "struct Range",
+            "name": "range",
+            "type": "tuple"
+          },
+          {
+            "internalType": "contract IPoolManager",
+            "name": "poolManager",
+            "type": "IPoolManager"
+          }
+        ],
+        "internalType": "struct RangeData",
+        "name": "underlying_",
+        "type": "tuple"
+      },
+      {
+        "internalType": "uint256",
+        "name": "proportion_",
+        "type": "uint256"
+      }
+    ],
+    "name": "underlyingMint",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "amount0",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "amount1",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "fee0",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "fee1",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  }
+]

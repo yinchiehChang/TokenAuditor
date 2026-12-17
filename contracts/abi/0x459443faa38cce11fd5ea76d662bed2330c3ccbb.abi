@@ -1,0 +1,283 @@
+[
+  {
+    "inputs": [
+      {
+        "internalType": "contract FactoryBase",
+        "name": "previousFactory",
+        "type": "address"
+      },
+      {
+        "internalType": "contract CoreFactory",
+        "name": "coreFactory",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+  },
+  {
+    "inputs": [],
+    "name": "FactoryDeprecated",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "ZeroAddress",
+    "type": "error"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": false,
+        "internalType": "contract CoreFactory",
+        "name": "coreFactory",
+        "type": "address"
+      }
+    ],
+    "name": "CoreFactoryInitialized",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "deployed",
+        "type": "address"
+      }
+    ],
+    "name": "DeploymentRegistered",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [],
+    "name": "Deprecated",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "deployer",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "contract ExternalAccessControl",
+        "name": "eac",
+        "type": "address"
+      },
+      {
+        "components": [
+          {
+            "internalType": "uint48",
+            "name": "initialDelay",
+            "type": "uint48"
+          },
+          {
+            "internalType": "address",
+            "name": "initialDefaultAdmin",
+            "type": "address"
+          },
+          {
+            "components": [
+              {
+                "internalType": "address",
+                "name": "account",
+                "type": "address"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "role",
+                "type": "bytes32"
+              }
+            ],
+            "internalType": "struct IExternalAccessControl.RoleAttribution[]",
+            "name": "initialRoles",
+            "type": "tuple[]"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "deploymentSalt",
+            "type": "bytes32"
+          }
+        ],
+        "indexed": false,
+        "internalType": "struct AccessControlFactory.SpawnParams",
+        "name": "params",
+        "type": "tuple"
+      }
+    ],
+    "name": "SpawnedExternalAccessControl",
+    "type": "event"
+  },
+  {
+    "inputs": [],
+    "name": "CORE_FACTORY",
+    "outputs": [
+      {
+        "internalType": "contract CoreFactory",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint48",
+            "name": "initialDelay",
+            "type": "uint48"
+          },
+          {
+            "internalType": "address",
+            "name": "initialDefaultAdmin",
+            "type": "address"
+          },
+          {
+            "components": [
+              {
+                "internalType": "address",
+                "name": "account",
+                "type": "address"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "role",
+                "type": "bytes32"
+              }
+            ],
+            "internalType": "struct IExternalAccessControl.RoleAttribution[]",
+            "name": "initialRoles",
+            "type": "tuple[]"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "deploymentSalt",
+            "type": "bytes32"
+          }
+        ],
+        "internalType": "struct AccessControlFactory.SpawnParams",
+        "name": "params",
+        "type": "tuple"
+      }
+    ],
+    "name": "getDeploymentAddress",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "predictedAddress",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "addr",
+        "type": "address"
+      }
+    ],
+    "name": "isDeployedBy",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "isDeprecated",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "previousFactory",
+    "outputs": [
+      {
+        "internalType": "contract FactoryBase",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint48",
+            "name": "initialDelay",
+            "type": "uint48"
+          },
+          {
+            "internalType": "address",
+            "name": "initialDefaultAdmin",
+            "type": "address"
+          },
+          {
+            "components": [
+              {
+                "internalType": "address",
+                "name": "account",
+                "type": "address"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "role",
+                "type": "bytes32"
+              }
+            ],
+            "internalType": "struct IExternalAccessControl.RoleAttribution[]",
+            "name": "initialRoles",
+            "type": "tuple[]"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "deploymentSalt",
+            "type": "bytes32"
+          }
+        ],
+        "internalType": "struct AccessControlFactory.SpawnParams",
+        "name": "params",
+        "type": "tuple"
+      }
+    ],
+    "name": "spawn",
+    "outputs": [
+      {
+        "internalType": "contract ExternalAccessControl",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  }
+]

@@ -1,0 +1,48 @@
+[
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "asset",
+        "type": "address"
+      }
+    ],
+    "name": "CustodyAssetMarked",
+    "type": "event"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "initialSupply",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address[]",
+        "name": "multisigOwners",
+        "type": "address[]"
+      },
+      {
+        "internalType": "uint256",
+        "name": "multisigRequired",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address[]",
+        "name": "splitterPayees",
+        "type": "address[]"
+      },
+      {
+        "internalType": "uint256[]",
+        "name": "splitterShares",
+        "type": "uint256[]"
+      }
+    ],
+    "name": "init",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  }
+]

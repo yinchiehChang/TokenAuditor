@@ -1,0 +1,5 @@
+D:\Projects\PycharmProjects\TokenAuditor\.venv\lib\site-packages\requests\__init__.py:102: RequestsDependencyWarning: urllib3 (1.26.9) or chardet (5.2.0)/charset_normalizer (2.0.12) doesn't match a supported version!
+  warnings.warn("urllib3 ({}) or chardet ({})/charset_normalizer ({}) doesn't match a supported "
+executor:fuzzing need to fuzz 1 contracts
+Number: 1, Contract: 0xad6304ad2b9cc7af27fb96dd791414bd8e63cf6d
+Finished! Please check in result/ folder!

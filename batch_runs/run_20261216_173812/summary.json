@@ -1,0 +1,12 @@
+{
+  "dataset_rows": 1650,
+  "complete_artifact_sets": 1649,
+  "factory_metadata_present": 1068,
+  "proxy_metadata_present": 2,
+  "result_rows_recorded": 1650,
+  "status_counts": {
+    "completed": 1570,
+    "failed": 79,
+    "skipped_incomplete_artifacts": 1
+  }
+}

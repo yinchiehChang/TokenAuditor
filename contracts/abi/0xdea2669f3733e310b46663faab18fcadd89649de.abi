@@ -1,0 +1,83 @@
+[
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "seed",
+        "type": "bytes32"
+      }
+    ],
+    "name": "shapes",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint8",
+            "name": "ink",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint8",
+            "name": "v0",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint8",
+            "name": "v1",
+            "type": "uint8"
+          },
+          {
+            "internalType": "bool",
+            "name": "grad",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "cover",
+            "type": "bool"
+          },
+          {
+            "internalType": "uint8",
+            "name": "clip",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint16",
+            "name": "x1",
+            "type": "uint16"
+          },
+          {
+            "internalType": "uint16",
+            "name": "y1",
+            "type": "uint16"
+          },
+          {
+            "internalType": "uint16",
+            "name": "x2",
+            "type": "uint16"
+          },
+          {
+            "internalType": "uint16",
+            "name": "y2",
+            "type": "uint16"
+          },
+          {
+            "internalType": "string",
+            "name": "pre",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "post",
+            "type": "string"
+          }
+        ],
+        "internalType": "struct Shape[]",
+        "name": "out",
+        "type": "tuple[]"
+      }
+    ],
+    "stateMutability": "pure",
+    "type": "function"
+  }
+]

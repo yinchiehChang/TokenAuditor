@@ -1,0 +1,288 @@
+[
+  {
+    "inputs": [],
+    "name": "IndexOutOfBounds",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidOracleConfig",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "UnauthorizedCallContext",
+    "type": "error"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint16",
+        "name": "index",
+        "type": "uint16"
+      }
+    ],
+    "name": "OracleConfigSet",
+    "type": "event"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "opType",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "bytes",
+        "name": "params",
+        "type": "bytes"
+      },
+      {
+        "internalType": "bool",
+        "name": "applyChange",
+        "type": "bool"
+      }
+    ],
+    "name": "applyOperation",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "pendingKey",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "credentialManager",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint16",
+        "name": "start",
+        "type": "uint16"
+      },
+      {
+        "internalType": "uint16",
+        "name": "end",
+        "type": "uint16"
+      }
+    ],
+    "name": "getOracleConfigs",
+    "outputs": [
+      {
+        "components": [
+          {
+            "components": [
+              {
+                "internalType": "uint8",
+                "name": "sourceKind",
+                "type": "uint8"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "feedId",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "bool",
+                "name": "active",
+                "type": "bool"
+              },
+              {
+                "components": [
+                  {
+                    "internalType": "uint8",
+                    "name": "kind",
+                    "type": "uint8"
+                  },
+                  {
+                    "internalType": "bytes32",
+                    "name": "identity",
+                    "type": "bytes32"
+                  }
+                ],
+                "internalType": "struct Registry.OracleTlsIdentity[]",
+                "name": "tlsIdentities",
+                "type": "tuple[]"
+              },
+              {
+                "components": [
+                  {
+                    "internalType": "uint64",
+                    "name": "routingId",
+                    "type": "uint64"
+                  },
+                  {
+                    "internalType": "uint64",
+                    "name": "vmId",
+                    "type": "uint64"
+                  }
+                ],
+                "internalType": "struct Registry.ChainId",
+                "name": "chainId",
+                "type": "tuple"
+              },
+              {
+                "internalType": "uint64",
+                "name": "unitsPerContract",
+                "type": "uint64"
+              },
+              {
+                "internalType": "uint8",
+                "name": "validityKind",
+                "type": "uint8"
+              },
+              {
+                "internalType": "uint64",
+                "name": "validitySecs",
+                "type": "uint64"
+              },
+              {
+                "internalType": "uint64",
+                "name": "validityGraceSecs",
+                "type": "uint64"
+              }
+            ],
+            "internalType": "struct Registry.OracleSourceConfig[]",
+            "name": "sources",
+            "type": "tuple[]"
+          },
+          {
+            "internalType": "uint8",
+            "name": "minSources",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint8",
+            "name": "priceDecimals",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint32",
+            "name": "maxDeviationBps",
+            "type": "uint32"
+          },
+          {
+            "internalType": "uint64",
+            "name": "canonicalStalenessSecs",
+            "type": "uint64"
+          }
+        ],
+        "internalType": "struct Registry.OracleConfig[]",
+        "name": "configs",
+        "type": "tuple[]"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint16",
+        "name": "",
+        "type": "uint16"
+      }
+    ],
+    "name": "riskParameters",
+    "outputs": [
+      {
+        "internalType": "uint8",
+        "name": "collateralFactor",
+        "type": "uint8"
+      },
+      {
+        "internalType": "uint8",
+        "name": "liabilityFactor",
+        "type": "uint8"
+      },
+      {
+        "internalType": "uint256",
+        "name": "maxCollateral",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "maxOpenInterest",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "maxSpotOpenInterest",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "maxUtilization",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bool",
+        "name": "isolatedOnly",
+        "type": "bool"
+      },
+      {
+        "internalType": "uint256",
+        "name": "skewModifier",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "skewCliff",
+        "type": "uint256"
+      },
+      {
+        "internalType": "int256",
+        "name": "baseFundingRate",
+        "type": "int256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "premiumClamp",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "maxFundingRate",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "maxBorrowRate",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "bufferMultiple",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "minSubAccountBalance",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "maxAdl",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  }
+]

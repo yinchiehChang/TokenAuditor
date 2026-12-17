@@ -1,0 +1,929 @@
+[
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "chainAddress",
+        "type": "bytes32"
+      }
+    ],
+    "name": "AddressNotLeftAligned",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "AssetAlreadyRegistered",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "DuplicateNewAssetListing",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "IndexOutOfBounds",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidBaseFundingRate",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidBufferMultiple",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidCollateralFactor",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidInitialMarginsClamps",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidInitialMarginsConfiguration",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidInitialMarginsFactors",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidInterestKinks",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidLiabilityFactor",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidMaxBorrowRate",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidMaxFundingRate",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidPremiumClamp",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidRateInterestKinks",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidSkewCliff",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidSkewModifier",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidUSDInterestKinks",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidUSDRateInterestKinks",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidUtilizationCap",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint16",
+        "name": "index",
+        "type": "uint16"
+      },
+      {
+        "internalType": "uint256",
+        "name": "next",
+        "type": "uint256"
+      }
+    ],
+    "name": "NewAssetIndexNotNext",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "count",
+        "type": "uint256"
+      }
+    ],
+    "name": "NewAssetListingCountOutOfRange",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint16",
+        "name": "index",
+        "type": "uint16"
+      },
+      {
+        "internalType": "uint16",
+        "name": "expected",
+        "type": "uint16"
+      }
+    ],
+    "name": "NewAssetListingIndexMismatch",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "UnauthorizedCallContext",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "opType",
+        "type": "bytes32"
+      }
+    ],
+    "name": "UnknownOperationType",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "ZeroAddress",
+    "type": "error"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint64",
+            "name": "routingId",
+            "type": "uint64"
+          },
+          {
+            "internalType": "uint64",
+            "name": "vmId",
+            "type": "uint64"
+          }
+        ],
+        "indexed": false,
+        "internalType": "struct Registry.ChainId",
+        "name": "chain",
+        "type": "tuple"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint16",
+        "name": "index",
+        "type": "uint16"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "previous",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "current",
+        "type": "uint256"
+      }
+    ],
+    "name": "AdmissionCap1hrChanged",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint64",
+            "name": "routingId",
+            "type": "uint64"
+          },
+          {
+            "internalType": "uint64",
+            "name": "vmId",
+            "type": "uint64"
+          }
+        ],
+        "indexed": false,
+        "internalType": "struct Registry.ChainId",
+        "name": "chain",
+        "type": "tuple"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint16",
+        "name": "index",
+        "type": "uint16"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "previous",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "current",
+        "type": "uint256"
+      }
+    ],
+    "name": "AdmissionCapChanged",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint16",
+        "name": "index",
+        "type": "uint16"
+      },
+      {
+        "components": [
+          {
+            "internalType": "uint64",
+            "name": "routingId",
+            "type": "uint64"
+          },
+          {
+            "internalType": "uint64",
+            "name": "vmId",
+            "type": "uint64"
+          }
+        ],
+        "indexed": false,
+        "internalType": "struct Registry.ChainId",
+        "name": "chainId",
+        "type": "tuple"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "assetAddress",
+        "type": "bytes32"
+      }
+    ],
+    "name": "AssetEntryAdded",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint64",
+            "name": "routingId",
+            "type": "uint64"
+          },
+          {
+            "internalType": "uint64",
+            "name": "vmId",
+            "type": "uint64"
+          }
+        ],
+        "indexed": false,
+        "internalType": "struct Registry.ChainId",
+        "name": "chain",
+        "type": "tuple"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint16",
+        "name": "index",
+        "type": "uint16"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "previous",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "current",
+        "type": "uint256"
+      }
+    ],
+    "name": "MinWeightChanged",
+    "type": "event"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "opType",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "bytes",
+        "name": "params",
+        "type": "bytes"
+      },
+      {
+        "internalType": "bool",
+        "name": "applyChange",
+        "type": "bool"
+      }
+    ],
+    "name": "applyOperation",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "pendingKey",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "credentialManager",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint64",
+            "name": "routingId",
+            "type": "uint64"
+          },
+          {
+            "internalType": "uint64",
+            "name": "vmId",
+            "type": "uint64"
+          }
+        ],
+        "internalType": "struct Registry.ChainId",
+        "name": "chainId",
+        "type": "tuple"
+      },
+      {
+        "internalType": "uint16",
+        "name": "index",
+        "type": "uint16"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "assetAddress",
+        "type": "bytes32"
+      }
+    ],
+    "name": "getAssetData",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint16",
+            "name": "index",
+            "type": "uint16"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "assetAddress",
+            "type": "bytes32"
+          },
+          {
+            "components": [
+              {
+                "internalType": "uint64",
+                "name": "routingId",
+                "type": "uint64"
+              },
+              {
+                "internalType": "uint64",
+                "name": "vmId",
+                "type": "uint64"
+              }
+            ],
+            "internalType": "struct Registry.ChainId",
+            "name": "chainId",
+            "type": "tuple"
+          },
+          {
+            "internalType": "uint256",
+            "name": "admissionCap",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "admissionCap1hr",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "minWeight",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct Registry.AssetData",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint64",
+            "name": "routingId",
+            "type": "uint64"
+          },
+          {
+            "internalType": "uint64",
+            "name": "vmId",
+            "type": "uint64"
+          }
+        ],
+        "internalType": "struct Registry.ChainId",
+        "name": "chainId",
+        "type": "tuple"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "assetAddress",
+        "type": "bytes32"
+      }
+    ],
+    "name": "getAssetIndex",
+    "outputs": [
+      {
+        "internalType": "uint32",
+        "name": "",
+        "type": "uint32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint16",
+        "name": "start",
+        "type": "uint16"
+      },
+      {
+        "internalType": "uint16",
+        "name": "end",
+        "type": "uint16"
+      }
+    ],
+    "name": "getAssets",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint16",
+            "name": "index",
+            "type": "uint16"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "assetAddress",
+            "type": "bytes32"
+          },
+          {
+            "components": [
+              {
+                "internalType": "uint64",
+                "name": "routingId",
+                "type": "uint64"
+              },
+              {
+                "internalType": "uint64",
+                "name": "vmId",
+                "type": "uint64"
+              }
+            ],
+            "internalType": "struct Registry.ChainId",
+            "name": "chainId",
+            "type": "tuple"
+          },
+          {
+            "internalType": "uint256",
+            "name": "admissionCap",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "admissionCap1hr",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "minWeight",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct Registry.AssetData[]",
+        "name": "",
+        "type": "tuple[]"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint16",
+        "name": "start",
+        "type": "uint16"
+      },
+      {
+        "internalType": "uint16",
+        "name": "end",
+        "type": "uint16"
+      }
+    ],
+    "name": "getRiskParameters",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint8",
+            "name": "collateralFactor",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint8",
+            "name": "liabilityFactor",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint256",
+            "name": "maxCollateral",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "maxOpenInterest",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "maxSpotOpenInterest",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "maxUtilization",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bool",
+            "name": "isolatedOnly",
+            "type": "bool"
+          },
+          {
+            "internalType": "uint256[]",
+            "name": "interestKinks",
+            "type": "uint256[]"
+          },
+          {
+            "internalType": "uint256[]",
+            "name": "kinkInterestRates",
+            "type": "uint256[]"
+          },
+          {
+            "internalType": "uint256[]",
+            "name": "usdInterestKinks",
+            "type": "uint256[]"
+          },
+          {
+            "internalType": "uint256[]",
+            "name": "usdKinkInterestRates",
+            "type": "uint256[]"
+          },
+          {
+            "internalType": "uint256",
+            "name": "skewModifier",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "skewCliff",
+            "type": "uint256"
+          },
+          {
+            "internalType": "int256",
+            "name": "baseFundingRate",
+            "type": "int256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "premiumClamp",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256[]",
+            "name": "initialMarginClamps",
+            "type": "uint256[]"
+          },
+          {
+            "internalType": "uint256[]",
+            "name": "initialMarginFactors",
+            "type": "uint256[]"
+          },
+          {
+            "internalType": "uint256",
+            "name": "maxFundingRate",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "maxBorrowRate",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "bufferMultiple",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "minSubAccountBalance",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "maxAdl",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct Registry.RiskParameters[]",
+        "name": "",
+        "type": "tuple[]"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint16",
+        "name": "",
+        "type": "uint16"
+      }
+    ],
+    "name": "riskParameters",
+    "outputs": [
+      {
+        "internalType": "uint8",
+        "name": "collateralFactor",
+        "type": "uint8"
+      },
+      {
+        "internalType": "uint8",
+        "name": "liabilityFactor",
+        "type": "uint8"
+      },
+      {
+        "internalType": "uint256",
+        "name": "maxCollateral",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "maxOpenInterest",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "maxSpotOpenInterest",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "maxUtilization",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bool",
+        "name": "isolatedOnly",
+        "type": "bool"
+      },
+      {
+        "internalType": "uint256",
+        "name": "skewModifier",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "skewCliff",
+        "type": "uint256"
+      },
+      {
+        "internalType": "int256",
+        "name": "baseFundingRate",
+        "type": "int256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "premiumClamp",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "maxFundingRate",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "maxBorrowRate",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "bufferMultiple",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "minSubAccountBalance",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "maxAdl",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint8",
+            "name": "collateralFactor",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint8",
+            "name": "liabilityFactor",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint256",
+            "name": "maxCollateral",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "maxOpenInterest",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "maxSpotOpenInterest",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "maxUtilization",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bool",
+            "name": "isolatedOnly",
+            "type": "bool"
+          },
+          {
+            "internalType": "uint256[]",
+            "name": "interestKinks",
+            "type": "uint256[]"
+          },
+          {
+            "internalType": "uint256[]",
+            "name": "kinkInterestRates",
+            "type": "uint256[]"
+          },
+          {
+            "internalType": "uint256[]",
+            "name": "usdInterestKinks",
+            "type": "uint256[]"
+          },
+          {
+            "internalType": "uint256[]",
+            "name": "usdKinkInterestRates",
+            "type": "uint256[]"
+          },
+          {
+            "internalType": "uint256",
+            "name": "skewModifier",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "skewCliff",
+            "type": "uint256"
+          },
+          {
+            "internalType": "int256",
+            "name": "baseFundingRate",
+            "type": "int256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "premiumClamp",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256[]",
+            "name": "initialMarginClamps",
+            "type": "uint256[]"
+          },
+          {
+            "internalType": "uint256[]",
+            "name": "initialMarginFactors",
+            "type": "uint256[]"
+          },
+          {
+            "internalType": "uint256",
+            "name": "maxFundingRate",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "maxBorrowRate",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "bufferMultiple",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "minSubAccountBalance",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "maxAdl",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct Registry.RiskParameters",
+        "name": "params",
+        "type": "tuple"
+      }
+    ],
+    "name": "validateRiskParameters",
+    "outputs": [],
+    "stateMutability": "pure",
+    "type": "function"
+  }
+]

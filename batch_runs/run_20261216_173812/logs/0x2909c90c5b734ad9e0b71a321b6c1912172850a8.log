@@ -1,0 +1,26 @@
+D:\Projects\PycharmProjects\TokenAuditor\.venv\lib\site-packages\requests\__init__.py:102: RequestsDependencyWarning: urllib3 (1.26.9) or chardet (5.2.0)/charset_normalizer (2.0.12) doesn't match a supported version!
+  warnings.warn("urllib3 ({}) or chardet ({})/charset_normalizer ({}) doesn't match a supported "
+executor:fuzzing need to fuzz 1 contracts
+Number: 1, Contract: 0x2909c90c5b734ad9e0b71a321b6c1912172850a8
+Traceback (most recent call last):
+  File "D:\Projects\PycharmProjects\TokenAuditor\main.py", line 41, in <module>
+    ans = executor.fuzzing(EXEC_TIME_LIMIT, TEST_EPOCHS, GENERATE_TX_PER_EPOCH, MODE)
+  File "D:\Projects\PycharmProjects\TokenAuditor\fuzzer\executor.py", line 37, in fuzzing
+    fuzz_context = scheduler.configure(w3, contract_name, mutation_batch)
+  File "D:\Projects\PycharmProjects\TokenAuditor\fuzzer\scheduler.py", line 115, in configure
+    constructor_str = preprocess.get_constructor_replace_address(contract_name)
+  File "D:\Projects\PycharmProjects\TokenAuditor\fuzzer\preprocess.py", line 42, in get_constructor_replace_address
+    ans_str = encode_abi(constructor_list, ans_list).hex()
+  File "D:\Projects\PycharmProjects\TokenAuditor\.venv\lib\site-packages\eth_abi\codec.py", line 87, in encode_abi
+    return encoder(args)
+  File "D:\Projects\PycharmProjects\TokenAuditor\.venv\lib\site-packages\eth_abi\encoding.py", line 98, in __call__
+    return self.encode(value)
+  File "D:\Projects\PycharmProjects\TokenAuditor\.venv\lib\site-packages\eth_abi\encoding.py", line 139, in encode
+    self.validate_value(values)
+  File "D:\Projects\PycharmProjects\TokenAuditor\.venv\lib\site-packages\eth_abi\encoding.py", line 134, in validate_value
+    encoder.validate_value(item)
+  File "D:\Projects\PycharmProjects\TokenAuditor\.venv\lib\site-packages\eth_abi\encoding.py", line 607, in validate_value
+    self.invalidate_value(
+  File "D:\Projects\PycharmProjects\TokenAuditor\.venv\lib\site-packages\eth_abi\encoding.py", line 88, in invalidate_value
+    raise exc(
+eth_abi.exceptions.EncodingTypeError: Value `'0x000000ACABf52a...` of type <class 'str'> cannot be encoded by DynamicArrayEncoder: must be list-like such as array or tuple

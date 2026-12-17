@@ -1,0 +1,387 @@
+[
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "factory_",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "weth_",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "universalRouter_",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "permit2_",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidEthDevBuyPercentage",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidMsgValue",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidPairedTokenPoolKey",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "ReentrancyGuardReentrantCall",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "Unauthorized",
+    "type": "error"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "user",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "ethAmount",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "tokenAmount",
+        "type": "uint256"
+      }
+    ],
+    "name": "EthDevBuy",
+    "type": "event"
+  },
+  {
+    "inputs": [],
+    "name": "factory",
+    "outputs": [
+      {
+        "internalType": "contract IClanker",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "permit2",
+    "outputs": [
+      {
+        "internalType": "contract IPermit2",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "components": [
+              {
+                "internalType": "address",
+                "name": "tokenAdmin",
+                "type": "address"
+              },
+              {
+                "internalType": "string",
+                "name": "name",
+                "type": "string"
+              },
+              {
+                "internalType": "string",
+                "name": "symbol",
+                "type": "string"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "salt",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "string",
+                "name": "image",
+                "type": "string"
+              },
+              {
+                "internalType": "string",
+                "name": "metadata",
+                "type": "string"
+              },
+              {
+                "internalType": "string",
+                "name": "context",
+                "type": "string"
+              },
+              {
+                "internalType": "uint256",
+                "name": "originatingChainId",
+                "type": "uint256"
+              }
+            ],
+            "internalType": "struct IClanker.TokenConfig",
+            "name": "tokenConfig",
+            "type": "tuple"
+          },
+          {
+            "components": [
+              {
+                "internalType": "address",
+                "name": "hook",
+                "type": "address"
+              },
+              {
+                "internalType": "address",
+                "name": "pairedToken",
+                "type": "address"
+              },
+              {
+                "internalType": "int24",
+                "name": "tickIfToken0IsClanker",
+                "type": "int24"
+              },
+              {
+                "internalType": "int24",
+                "name": "tickSpacing",
+                "type": "int24"
+              },
+              {
+                "internalType": "bytes",
+                "name": "poolData",
+                "type": "bytes"
+              }
+            ],
+            "internalType": "struct IClanker.PoolConfig",
+            "name": "poolConfig",
+            "type": "tuple"
+          },
+          {
+            "components": [
+              {
+                "internalType": "address",
+                "name": "locker",
+                "type": "address"
+              },
+              {
+                "internalType": "address[]",
+                "name": "rewardAdmins",
+                "type": "address[]"
+              },
+              {
+                "internalType": "address[]",
+                "name": "rewardRecipients",
+                "type": "address[]"
+              },
+              {
+                "internalType": "uint16[]",
+                "name": "rewardBps",
+                "type": "uint16[]"
+              },
+              {
+                "internalType": "int24[]",
+                "name": "tickLower",
+                "type": "int24[]"
+              },
+              {
+                "internalType": "int24[]",
+                "name": "tickUpper",
+                "type": "int24[]"
+              },
+              {
+                "internalType": "uint16[]",
+                "name": "positionBps",
+                "type": "uint16[]"
+              },
+              {
+                "internalType": "bytes",
+                "name": "lockerData",
+                "type": "bytes"
+              }
+            ],
+            "internalType": "struct IClanker.LockerConfig",
+            "name": "lockerConfig",
+            "type": "tuple"
+          },
+          {
+            "components": [
+              {
+                "internalType": "address",
+                "name": "mevModule",
+                "type": "address"
+              },
+              {
+                "internalType": "bytes",
+                "name": "mevModuleData",
+                "type": "bytes"
+              }
+            ],
+            "internalType": "struct IClanker.MevModuleConfig",
+            "name": "mevModuleConfig",
+            "type": "tuple"
+          },
+          {
+            "components": [
+              {
+                "internalType": "address",
+                "name": "extension",
+                "type": "address"
+              },
+              {
+                "internalType": "uint256",
+                "name": "msgValue",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint16",
+                "name": "extensionBps",
+                "type": "uint16"
+              },
+              {
+                "internalType": "bytes",
+                "name": "extensionData",
+                "type": "bytes"
+              }
+            ],
+            "internalType": "struct IClanker.ExtensionConfig[]",
+            "name": "extensionConfigs",
+            "type": "tuple[]"
+          }
+        ],
+        "internalType": "struct IClanker.DeploymentConfig",
+        "name": "deploymentConfig",
+        "type": "tuple"
+      },
+      {
+        "components": [
+          {
+            "internalType": "Currency",
+            "name": "currency0",
+            "type": "address"
+          },
+          {
+            "internalType": "Currency",
+            "name": "currency1",
+            "type": "address"
+          },
+          {
+            "internalType": "uint24",
+            "name": "fee",
+            "type": "uint24"
+          },
+          {
+            "internalType": "int24",
+            "name": "tickSpacing",
+            "type": "int24"
+          },
+          {
+            "internalType": "contract IHooks",
+            "name": "hooks",
+            "type": "address"
+          }
+        ],
+        "internalType": "struct PoolKey",
+        "name": "tokenPoolKey",
+        "type": "tuple"
+      },
+      {
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "extensionSupply",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "extensionIndex",
+        "type": "uint256"
+      }
+    ],
+    "name": "receiveTokens",
+    "outputs": [],
+    "stateMutability": "payable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes4",
+        "name": "interfaceId",
+        "type": "bytes4"
+      }
+    ],
+    "name": "supportsInterface",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "universalRouter",
+    "outputs": [
+      {
+        "internalType": "contract IUniversalRouter",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "weth",
+    "outputs": [
+      {
+        "internalType": "contract IWETH9",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  }
+]

@@ -1,0 +1,124 @@
+[
+  {
+    "inputs": [],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "seed",
+        "type": "uint256"
+      }
+    ],
+    "name": "attributes",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "pixels",
+    "outputs": [
+      {
+        "internalType": "contract GuardianRuns",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "seed",
+        "type": "uint256"
+      }
+    ],
+    "name": "svg",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "seed",
+        "type": "uint256"
+      }
+    ],
+    "name": "traits",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "bg",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "skin",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256[7]",
+            "name": "v",
+            "type": "uint256[7]"
+          },
+          {
+            "internalType": "uint256",
+            "name": "hairC",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "cloth",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "accent",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "glow",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "itemC",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "hatC",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct GuardianRenderer.Traits",
+        "name": "t",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "pure",
+    "type": "function"
+  }
+]

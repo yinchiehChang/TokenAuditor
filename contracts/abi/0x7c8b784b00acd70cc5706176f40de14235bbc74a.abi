@@ -1,0 +1,1751 @@
+[
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "treasury",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "positionBoxFactory",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "postStateChecker",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+  },
+  {
+    "anonymous": false,
+    "inputs": [],
+    "name": "EIP712DomainChanged",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "contract IPLoopPositionBox",
+        "name": "box",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "amount",
+        "type": "uint256"
+      }
+    ],
+    "name": "FlashLoaned",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": false,
+        "internalType": "uint8",
+        "name": "version",
+        "type": "uint8"
+      }
+    ],
+    "name": "Initialized",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "contract IPLoopPositionBox",
+        "name": "box",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "ptLent",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "debtBorrowed",
+        "type": "uint256"
+      }
+    ],
+    "name": "MoneyMarketLentThenBorrowed",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "contract IPLoopPositionBox",
+        "name": "box",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "debtRepaid",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "ptWithdrawn",
+        "type": "uint256"
+      }
+    ],
+    "name": "MoneyMarketRepaidThenWithdrawn",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "previousOwner",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "newOwner",
+        "type": "address"
+      }
+    ],
+    "name": "OwnershipTransferred",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "contract IPLoopPositionBox",
+        "name": "box",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "pt",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "netPyIn",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "tokenOut",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "netSwappedOut",
+        "type": "uint256"
+      }
+    ],
+    "name": "PYRedeemed",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "owner",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "boxId",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "requestHash",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "preDebtBalance",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "netPtToSwap",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "postDebtBalance",
+        "type": "uint256"
+      }
+    ],
+    "name": "PositionDecreased",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "owner",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "boxId",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "requestHash",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "preInBalance",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "netPtToMM",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "postDebtBalance",
+        "type": "uint256"
+      }
+    ],
+    "name": "PositionIncreased",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "owner",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "requestHash",
+        "type": "bytes32"
+      }
+    ],
+    "name": "RequestApproved",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "owner",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "requestHash",
+        "type": "bytes32"
+      }
+    ],
+    "name": "RequestTerminated",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": false,
+        "internalType": "address",
+        "name": "checker",
+        "type": "address"
+      }
+    ],
+    "name": "SetChecker",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": false,
+        "internalType": "address",
+        "name": "executor",
+        "type": "address"
+      }
+    ],
+    "name": "SetExecutor",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "contract IPLoopPositionBox",
+        "name": "box",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "amount",
+        "type": "uint256"
+      }
+    ],
+    "name": "TokenBridged",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "contract IPLoopPositionBox",
+        "name": "box",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "tokenIn",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "netIn",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "tokenOut",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "netSwappedOut",
+        "type": "uint256"
+      }
+    ],
+    "name": "TokenSwapped",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "owner",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "boxId",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "requestHash",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "address",
+        "name": "tokenOut",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "netOut",
+        "type": "uint256"
+      }
+    ],
+    "name": "Withdrawn",
+    "type": "event"
+  },
+  {
+    "inputs": [],
+    "name": "POSITION_BOX_FACTORY",
+    "outputs": [
+      {
+        "internalType": "contract IPLoopPositionBoxFactory",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "POST_LOOP_STATE_CHECKER",
+    "outputs": [
+      {
+        "internalType": "contract IPPostPtLoopStateChecker",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "TREASURY",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "owner",
+        "type": "address"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "requestHash",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "bytes",
+        "name": "ownerSig",
+        "type": "bytes"
+      }
+    ],
+    "name": "approveRequest",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "checker",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "claimOwnership",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "address",
+            "name": "owner",
+            "type": "address"
+          },
+          {
+            "components": [
+              {
+                "internalType": "address",
+                "name": "extRouter",
+                "type": "address"
+              },
+              {
+                "internalType": "address",
+                "name": "approve",
+                "type": "address"
+              },
+              {
+                "internalType": "bytes",
+                "name": "callData",
+                "type": "bytes"
+              }
+            ],
+            "internalType": "struct IPPTLooperEIP712Types.BoxApprovedCall",
+            "name": "swap",
+            "type": "tuple"
+          },
+          {
+            "internalType": "uint256",
+            "name": "minSwapRate",
+            "type": "uint256"
+          },
+          {
+            "components": [
+              {
+                "components": [
+                  {
+                    "internalType": "address",
+                    "name": "extRouter",
+                    "type": "address"
+                  },
+                  {
+                    "internalType": "address",
+                    "name": "approve",
+                    "type": "address"
+                  },
+                  {
+                    "internalType": "bytes",
+                    "name": "callData",
+                    "type": "bytes"
+                  }
+                ],
+                "internalType": "struct IPPTLooperEIP712Types.BoxApprovedCall",
+                "name": "call",
+                "type": "tuple"
+              },
+              {
+                "internalType": "uint256",
+                "name": "maxAmount",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "nativeFee",
+                "type": "uint256"
+              }
+            ],
+            "internalType": "struct IPPTLooperEIP712Types.BridgeData",
+            "name": "bridge",
+            "type": "tuple"
+          },
+          {
+            "internalType": "uint256",
+            "name": "amountPtWithdrawn",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "fee",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "flashAmount",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes",
+            "name": "postStateCheckData",
+            "type": "bytes"
+          }
+        ],
+        "internalType": "struct IPPTLooperEIP712Types.DecreasePositionMessage",
+        "name": "ms",
+        "type": "tuple"
+      },
+      {
+        "components": [
+          {
+            "components": [
+              {
+                "internalType": "bytes32",
+                "name": "boxId",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "uint256",
+                "name": "expiry",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "swapBridgeSlippage",
+                "type": "uint256"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "offchainMetadataHash",
+                "type": "bytes32"
+              }
+            ],
+            "internalType": "struct IPPTLooperEIP712Types.RequestHeader",
+            "name": "header",
+            "type": "tuple"
+          },
+          {
+            "internalType": "uint256",
+            "name": "minPtToDebtSwapRate",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "postWithdrawMaxLTV",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bool",
+            "name": "redeemWithPY",
+            "type": "bool"
+          }
+        ],
+        "internalType": "struct IPPTLooperEIP712Types.DecreasePositionRequest",
+        "name": "req",
+        "type": "tuple"
+      }
+    ],
+    "name": "decreaseLoopPosition",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "eip712Domain",
+    "outputs": [
+      {
+        "internalType": "bytes1",
+        "name": "fields",
+        "type": "bytes1"
+      },
+      {
+        "internalType": "string",
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "version",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "chainId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "verifyingContract",
+        "type": "address"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "salt",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "uint256[]",
+        "name": "extensions",
+        "type": "uint256[]"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "bytes[]",
+            "name": "calls",
+            "type": "bytes[]"
+          },
+          {
+            "internalType": "uint256",
+            "name": "deadline",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct IPPTLooperEIP712Types.Execution",
+        "name": "execution",
+        "type": "tuple"
+      },
+      {
+        "internalType": "bytes",
+        "name": "checkerSig",
+        "type": "bytes"
+      }
+    ],
+    "name": "execute",
+    "outputs": [
+      {
+        "internalType": "bytes[]",
+        "name": "results",
+        "type": "bytes[]"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "executor",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "address",
+            "name": "owner",
+            "type": "address"
+          },
+          {
+            "components": [
+              {
+                "internalType": "address",
+                "name": "extRouter",
+                "type": "address"
+              },
+              {
+                "internalType": "address",
+                "name": "approve",
+                "type": "address"
+              },
+              {
+                "internalType": "bytes",
+                "name": "callData",
+                "type": "bytes"
+              }
+            ],
+            "internalType": "struct IPPTLooperEIP712Types.BoxApprovedCall",
+            "name": "swap",
+            "type": "tuple"
+          },
+          {
+            "internalType": "uint256",
+            "name": "minSwapRate",
+            "type": "uint256"
+          },
+          {
+            "components": [
+              {
+                "components": [
+                  {
+                    "internalType": "address",
+                    "name": "extRouter",
+                    "type": "address"
+                  },
+                  {
+                    "internalType": "address",
+                    "name": "approve",
+                    "type": "address"
+                  },
+                  {
+                    "internalType": "bytes",
+                    "name": "callData",
+                    "type": "bytes"
+                  }
+                ],
+                "internalType": "struct IPPTLooperEIP712Types.BoxApprovedCall",
+                "name": "call",
+                "type": "tuple"
+              },
+              {
+                "internalType": "uint256",
+                "name": "maxAmount",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "nativeFee",
+                "type": "uint256"
+              }
+            ],
+            "internalType": "struct IPPTLooperEIP712Types.BridgeData",
+            "name": "bridge",
+            "type": "tuple"
+          },
+          {
+            "internalType": "uint256",
+            "name": "amountPtWithdrawn",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "fee",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "flashAmount",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes",
+            "name": "postStateCheckData",
+            "type": "bytes"
+          }
+        ],
+        "internalType": "struct IPPTLooperEIP712Types.DecreasePositionMessage",
+        "name": "ms",
+        "type": "tuple"
+      },
+      {
+        "components": [
+          {
+            "components": [
+              {
+                "internalType": "bytes32",
+                "name": "boxId",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "uint256",
+                "name": "expiry",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "swapBridgeSlippage",
+                "type": "uint256"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "offchainMetadataHash",
+                "type": "bytes32"
+              }
+            ],
+            "internalType": "struct IPPTLooperEIP712Types.RequestHeader",
+            "name": "header",
+            "type": "tuple"
+          },
+          {
+            "internalType": "uint256",
+            "name": "minPtToDebtSwapRate",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "postWithdrawMaxLTV",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bool",
+            "name": "redeemWithPY",
+            "type": "bool"
+          }
+        ],
+        "internalType": "struct IPPTLooperEIP712Types.DecreasePositionRequest",
+        "name": "req",
+        "type": "tuple"
+      },
+      {
+        "components": [
+          {
+            "internalType": "contract IPLoopPositionBox",
+            "name": "box",
+            "type": "address"
+          },
+          {
+            "internalType": "contract IMoneyMarket",
+            "name": "spokeMM",
+            "type": "address"
+          },
+          {
+            "components": [
+              {
+                "internalType": "uint32",
+                "name": "hubChainId",
+                "type": "uint32"
+              },
+              {
+                "internalType": "uint32",
+                "name": "spokeChainId",
+                "type": "uint32"
+              },
+              {
+                "internalType": "address",
+                "name": "hubPt",
+                "type": "address"
+              },
+              {
+                "internalType": "address",
+                "name": "hubDebtToken",
+                "type": "address"
+              },
+              {
+                "internalType": "address",
+                "name": "spokePt",
+                "type": "address"
+              },
+              {
+                "internalType": "address",
+                "name": "spokeDebtToken",
+                "type": "address"
+              },
+              {
+                "internalType": "address",
+                "name": "spokeMMBeacon",
+                "type": "address"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "mmPayload",
+                "type": "bytes32"
+              }
+            ],
+            "internalType": "struct BoxData",
+            "name": "bd",
+            "type": "tuple"
+          },
+          {
+            "components": [
+              {
+                "internalType": "contract IPLoopPositionBox",
+                "name": "box",
+                "type": "address"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "mmPayload",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "address",
+                "name": "collateral",
+                "type": "address"
+              },
+              {
+                "internalType": "address",
+                "name": "debtAsset",
+                "type": "address"
+              }
+            ],
+            "internalType": "struct MarketCtx",
+            "name": "marketCtx",
+            "type": "tuple"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "requestHash",
+            "type": "bytes32"
+          }
+        ],
+        "internalType": "struct PTLooperBase.Session",
+        "name": "s",
+        "type": "tuple"
+      }
+    ],
+    "name": "flashDecrease",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "address",
+            "name": "owner",
+            "type": "address"
+          },
+          {
+            "internalType": "bool",
+            "name": "swapInitToken",
+            "type": "bool"
+          },
+          {
+            "components": [
+              {
+                "internalType": "address",
+                "name": "extRouter",
+                "type": "address"
+              },
+              {
+                "internalType": "address",
+                "name": "approve",
+                "type": "address"
+              },
+              {
+                "internalType": "bytes",
+                "name": "callData",
+                "type": "bytes"
+              }
+            ],
+            "internalType": "struct IPPTLooperEIP712Types.BoxApprovedCall",
+            "name": "swap",
+            "type": "tuple"
+          },
+          {
+            "internalType": "uint256",
+            "name": "minSwapRate",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "fee",
+            "type": "uint256"
+          },
+          {
+            "components": [
+              {
+                "components": [
+                  {
+                    "internalType": "address",
+                    "name": "extRouter",
+                    "type": "address"
+                  },
+                  {
+                    "internalType": "address",
+                    "name": "approve",
+                    "type": "address"
+                  },
+                  {
+                    "internalType": "bytes",
+                    "name": "callData",
+                    "type": "bytes"
+                  }
+                ],
+                "internalType": "struct IPPTLooperEIP712Types.BoxApprovedCall",
+                "name": "call",
+                "type": "tuple"
+              },
+              {
+                "internalType": "uint256",
+                "name": "maxAmount",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "nativeFee",
+                "type": "uint256"
+              }
+            ],
+            "internalType": "struct IPPTLooperEIP712Types.BridgeData",
+            "name": "bridge",
+            "type": "tuple"
+          },
+          {
+            "internalType": "uint256",
+            "name": "amountDebtBorrowed",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "flashAmount",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes",
+            "name": "postStateCheckData",
+            "type": "bytes"
+          }
+        ],
+        "internalType": "struct IPPTLooperEIP712Types.IncreasePositionMessage",
+        "name": "ms",
+        "type": "tuple"
+      },
+      {
+        "components": [
+          {
+            "components": [
+              {
+                "internalType": "bytes32",
+                "name": "boxId",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "uint256",
+                "name": "expiry",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "swapBridgeSlippage",
+                "type": "uint256"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "offchainMetadataHash",
+                "type": "bytes32"
+              }
+            ],
+            "internalType": "struct IPPTLooperEIP712Types.RequestHeader",
+            "name": "header",
+            "type": "tuple"
+          },
+          {
+            "internalType": "address",
+            "name": "initTokenIn",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "initMinToPtSwapRate",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "minDebtToPtSwapRate",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "postBorrowMaxLTV",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bool",
+            "name": "isZeroPriceImpact",
+            "type": "bool"
+          }
+        ],
+        "internalType": "struct IPPTLooperEIP712Types.IncreasePositionRequest",
+        "name": "req",
+        "type": "tuple"
+      },
+      {
+        "components": [
+          {
+            "internalType": "contract IPLoopPositionBox",
+            "name": "box",
+            "type": "address"
+          },
+          {
+            "internalType": "contract IMoneyMarket",
+            "name": "spokeMM",
+            "type": "address"
+          },
+          {
+            "components": [
+              {
+                "internalType": "uint32",
+                "name": "hubChainId",
+                "type": "uint32"
+              },
+              {
+                "internalType": "uint32",
+                "name": "spokeChainId",
+                "type": "uint32"
+              },
+              {
+                "internalType": "address",
+                "name": "hubPt",
+                "type": "address"
+              },
+              {
+                "internalType": "address",
+                "name": "hubDebtToken",
+                "type": "address"
+              },
+              {
+                "internalType": "address",
+                "name": "spokePt",
+                "type": "address"
+              },
+              {
+                "internalType": "address",
+                "name": "spokeDebtToken",
+                "type": "address"
+              },
+              {
+                "internalType": "address",
+                "name": "spokeMMBeacon",
+                "type": "address"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "mmPayload",
+                "type": "bytes32"
+              }
+            ],
+            "internalType": "struct BoxData",
+            "name": "bd",
+            "type": "tuple"
+          },
+          {
+            "components": [
+              {
+                "internalType": "contract IPLoopPositionBox",
+                "name": "box",
+                "type": "address"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "mmPayload",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "address",
+                "name": "collateral",
+                "type": "address"
+              },
+              {
+                "internalType": "address",
+                "name": "debtAsset",
+                "type": "address"
+              }
+            ],
+            "internalType": "struct MarketCtx",
+            "name": "marketCtx",
+            "type": "tuple"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "requestHash",
+            "type": "bytes32"
+          }
+        ],
+        "internalType": "struct PTLooperBase.Session",
+        "name": "s",
+        "type": "tuple"
+      }
+    ],
+    "name": "flashIncrease",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "address",
+            "name": "owner",
+            "type": "address"
+          },
+          {
+            "internalType": "bool",
+            "name": "swapInitToken",
+            "type": "bool"
+          },
+          {
+            "components": [
+              {
+                "internalType": "address",
+                "name": "extRouter",
+                "type": "address"
+              },
+              {
+                "internalType": "address",
+                "name": "approve",
+                "type": "address"
+              },
+              {
+                "internalType": "bytes",
+                "name": "callData",
+                "type": "bytes"
+              }
+            ],
+            "internalType": "struct IPPTLooperEIP712Types.BoxApprovedCall",
+            "name": "swap",
+            "type": "tuple"
+          },
+          {
+            "internalType": "uint256",
+            "name": "minSwapRate",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "fee",
+            "type": "uint256"
+          },
+          {
+            "components": [
+              {
+                "components": [
+                  {
+                    "internalType": "address",
+                    "name": "extRouter",
+                    "type": "address"
+                  },
+                  {
+                    "internalType": "address",
+                    "name": "approve",
+                    "type": "address"
+                  },
+                  {
+                    "internalType": "bytes",
+                    "name": "callData",
+                    "type": "bytes"
+                  }
+                ],
+                "internalType": "struct IPPTLooperEIP712Types.BoxApprovedCall",
+                "name": "call",
+                "type": "tuple"
+              },
+              {
+                "internalType": "uint256",
+                "name": "maxAmount",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "nativeFee",
+                "type": "uint256"
+              }
+            ],
+            "internalType": "struct IPPTLooperEIP712Types.BridgeData",
+            "name": "bridge",
+            "type": "tuple"
+          },
+          {
+            "internalType": "uint256",
+            "name": "amountDebtBorrowed",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "flashAmount",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bytes",
+            "name": "postStateCheckData",
+            "type": "bytes"
+          }
+        ],
+        "internalType": "struct IPPTLooperEIP712Types.IncreasePositionMessage",
+        "name": "ms",
+        "type": "tuple"
+      },
+      {
+        "components": [
+          {
+            "components": [
+              {
+                "internalType": "bytes32",
+                "name": "boxId",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "uint256",
+                "name": "expiry",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "swapBridgeSlippage",
+                "type": "uint256"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "offchainMetadataHash",
+                "type": "bytes32"
+              }
+            ],
+            "internalType": "struct IPPTLooperEIP712Types.RequestHeader",
+            "name": "header",
+            "type": "tuple"
+          },
+          {
+            "internalType": "address",
+            "name": "initTokenIn",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "initMinToPtSwapRate",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "minDebtToPtSwapRate",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "postBorrowMaxLTV",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bool",
+            "name": "isZeroPriceImpact",
+            "type": "bool"
+          }
+        ],
+        "internalType": "struct IPPTLooperEIP712Types.IncreasePositionRequest",
+        "name": "req",
+        "type": "tuple"
+      }
+    ],
+    "name": "increaseLoopPosition",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "_owner",
+        "type": "address"
+      }
+    ],
+    "name": "initialize",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "owner",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "pendingOwner",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "owner",
+        "type": "address"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "requestHash",
+        "type": "bytes32"
+      }
+    ],
+    "name": "requestStatus",
+    "outputs": [
+      {
+        "internalType": "enum IPPTLooper.RequestStatus",
+        "name": "",
+        "type": "uint8"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "checker_",
+        "type": "address"
+      }
+    ],
+    "name": "setChecker",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "executor_",
+        "type": "address"
+      }
+    ],
+    "name": "setExecutor",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "owner",
+        "type": "address"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "boxId",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "bool",
+        "name": "repayDebt",
+        "type": "bool"
+      },
+      {
+        "internalType": "bool",
+        "name": "lendPt",
+        "type": "bool"
+      },
+      {
+        "internalType": "address[]",
+        "name": "tokensToOwner",
+        "type": "address[]"
+      }
+    ],
+    "name": "settleBox",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "address",
+            "name": "owner",
+            "type": "address"
+          },
+          {
+            "internalType": "bool",
+            "name": "usePtIn",
+            "type": "bool"
+          },
+          {
+            "components": [
+              {
+                "internalType": "address",
+                "name": "extRouter",
+                "type": "address"
+              },
+              {
+                "internalType": "address",
+                "name": "approve",
+                "type": "address"
+              },
+              {
+                "internalType": "bytes",
+                "name": "callData",
+                "type": "bytes"
+              }
+            ],
+            "internalType": "struct IPPTLooperEIP712Types.BoxApprovedCall",
+            "name": "swap",
+            "type": "tuple"
+          },
+          {
+            "internalType": "uint256",
+            "name": "minSwapRate",
+            "type": "uint256"
+          },
+          {
+            "components": [
+              {
+                "components": [
+                  {
+                    "internalType": "address",
+                    "name": "extRouter",
+                    "type": "address"
+                  },
+                  {
+                    "internalType": "address",
+                    "name": "approve",
+                    "type": "address"
+                  },
+                  {
+                    "internalType": "bytes",
+                    "name": "callData",
+                    "type": "bytes"
+                  }
+                ],
+                "internalType": "struct IPPTLooperEIP712Types.BoxApprovedCall",
+                "name": "call",
+                "type": "tuple"
+              },
+              {
+                "internalType": "uint256",
+                "name": "maxAmount",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "nativeFee",
+                "type": "uint256"
+              }
+            ],
+            "internalType": "struct IPPTLooperEIP712Types.BridgeData",
+            "name": "bridge",
+            "type": "tuple"
+          },
+          {
+            "internalType": "bytes",
+            "name": "postStateCheckData",
+            "type": "bytes"
+          }
+        ],
+        "internalType": "struct IPPTLooperEIP712Types.SwapBridgeWithdrawAllMessage",
+        "name": "ms",
+        "type": "tuple"
+      },
+      {
+        "components": [
+          {
+            "components": [
+              {
+                "internalType": "bytes32",
+                "name": "boxId",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "uint256",
+                "name": "expiry",
+                "type": "uint256"
+              },
+              {
+                "internalType": "uint256",
+                "name": "swapBridgeSlippage",
+                "type": "uint256"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "offchainMetadataHash",
+                "type": "bytes32"
+              }
+            ],
+            "internalType": "struct IPPTLooperEIP712Types.RequestHeader",
+            "name": "header",
+            "type": "tuple"
+          },
+          {
+            "internalType": "bool",
+            "name": "receiveOnSpoke",
+            "type": "bool"
+          },
+          {
+            "internalType": "address",
+            "name": "hubTokenOut",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "dstTokenOut",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "minTokenWithdrawn",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct IPPTLooperEIP712Types.SwapBridgeWithdrawAllRequest",
+        "name": "req",
+        "type": "tuple"
+      }
+    ],
+    "name": "swapBridgeWithdrawAll",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "owner",
+        "type": "address"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "requestHash",
+        "type": "bytes32"
+      }
+    ],
+    "name": "terminateRequest",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "newOwner",
+        "type": "address"
+      },
+      {
+        "internalType": "bool",
+        "name": "direct",
+        "type": "bool"
+      },
+      {
+        "internalType": "bool",
+        "name": "renounce",
+        "type": "bool"
+      }
+    ],
+    "name": "transferOwnership",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  }
+]

@@ -1,0 +1,6 @@
+D:\Projects\PycharmProjects\TokenAuditor\.venv\lib\site-packages\requests\__init__.py:102: RequestsDependencyWarning: urllib3 (1.26.9) or chardet (5.2.0)/charset_normalizer (2.0.12) doesn't match a supported version!
+  warnings.warn("urllib3 ({}) or chardet ({})/charset_normalizer ({}) doesn't match a supported "
+executor:fuzzing need to fuzz 1 contracts
+Number: 1, Contract: 0x0d6726cf7e9f8d1c06c3b64e9e9d17ab96a6320a
+WARNING:root:mutator:init_trans Not proper mutation batch setting, change to 60
+Finished! Please check in result/ folder!
