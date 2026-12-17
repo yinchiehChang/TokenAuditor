@@ -1,7 +1,7 @@
 import sys
 sys.path.append("..")
 from config import *
-from helper import utils
+import utils
 
 
 def _test_constructor_detect(path):

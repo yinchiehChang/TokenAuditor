@@ -1,8 +1,7 @@
 import sys
 sys.path.append("../../")
 from env import *
-from helper import utils
-from helper import deployer
+from helper import utils, deployer
 
 
 OWNER_PRIVATE_KEY = "0x18ffb39958a9c3d9d885518a78393162ae9508688ca382015d07ed10ad8c2315"
@@ -12,23 +11,12 @@ USER_ADDRESS = "0xaAAA22497257c94996181c3ca2DAcE834Ee61d09"
 
 
 def network_init():
-    default_ETH = "1000000000000000000000000000000000000000"
-    ganache_cmd = "ganache-cli --chain.vmErrorsOnRPCResponse true --server.port 8545 --miner.blockGasLimit 15000000 " \
-                  "--gasPrice 0 --hardfork istanbul " \
-                  "--account='"+str(OWNER_PRIVATE_KEY)+","+str(default_ETH)+"' "\
-                  "--account='"+str(USER_PRIVATE_KEY)+","+str(default_ETH)+"' "
-    # print(ganache_cmd)
-    ganache_process = subprocess.Popen(ganache_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True)
-    time.sleep(1)
-    return ganache_process
+    # Use the same Anvil backend as the main TokenAuditor execution path.
+    return utils.network_setting()
 
 
 def network_kill(process: any):
-    time.sleep(1)
-    process = psutil.Process(process.pid)
-    for proc in process.children(recursive=True):
-        proc.kill()
-    process.kill()
+    utils.network_kill(process)
 
 
 def web3_init():

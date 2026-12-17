@@ -47,7 +47,7 @@ If you are using another python version, please modify the requirements.txt to m
 
 
 ### Contract Under Test
-For this project, the contract under test should be processed before running. The **ABI**, **Creation Bytecode**, **Constructor Parameter** of the cotract is **necessary** for running. The solity source code is not necessary. You can refer to the format in [contracts/](contracts/) folder.
+For this project, the contract under test should be processed before running. The **ABI**, **Creation Bytecode**, **Constructor Parameter** of the cotract is **necessary** for running. The solity source code is not necessary. You can refer to the format in [contracts/](helper/contracts/) folder.
 
 As for our paper, we use the dataset [awesome-buggy-erc20-tokens](https://github.com/sec-bit/awesome-buggy-erc20-tokens) for evaluation, and this dataset could be also helpful for you!
 

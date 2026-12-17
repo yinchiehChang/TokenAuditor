@@ -1,9 +1,8 @@
-import os
 import sys
 sys.path.append("..")
-from config import *
 from fuzzer import generator
-from helper import deployer, utils
+from helper import deployer
+import utils
 from fuzzer import preprocess
 from env import *
 

@@ -7,10 +7,10 @@ import time
 from tqdm import tqdm
 
 # 固定的 CSV 文件名
-CSV_FILE = "contracts/decoded_constructor_args.csv"
+CSV_FILE = "helper/contracts/decoded_constructor_args.csv"
 
 # 结果输出文件
-RESULT_FILE = "contracts/result.csv"
+RESULT_FILE = "helper/contracts/result.csv"
 
 # 每个子进程最大运行时间（秒），超过则跳过
 TIMEOUT = 180 + 10  # 180 秒运行时间，加 10 秒缓冲

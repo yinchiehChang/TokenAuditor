@@ -1,6 +1,6 @@
 import web3.eth
 import config
-from helper import utils, deployer
+from helper import deployer, utils
 from collections import defaultdict
 from env import *
 
